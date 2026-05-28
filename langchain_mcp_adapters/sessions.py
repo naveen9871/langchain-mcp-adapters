@@ -202,7 +202,7 @@ class WebsocketConnection(TypedDict):
     """The URL of the Websocket endpoint to connect to."""
 
     session_kwargs: NotRequired[dict[str, Any] | None]
-    """Additional keyword arguments to pass to the ClientSession"""
+    """Additional keyword arguments to pass to the ClientSession."""
 
 
 Connection = (

@@ -319,7 +319,9 @@ def convert_mcp_tool_to_langchain_tool(
         """
         mcp_callbacks = (
             callbacks.to_mcp_format(
-                context=CallbackContext(server_name=server_name, tool_name=tool.name)
+                context=CallbackContext(
+                    server_name=server_name or "unknown", tool_name=tool.name
+                )
             )
             if callbacks is not None
             else _MCPCallbacks()
@@ -465,11 +467,12 @@ async def load_mcp_tools(
         raise ValueError(msg)
 
     mcp_callbacks = (
-        callbacks.to_mcp_format(context=CallbackContext(server_name=server_name))
+        callbacks.to_mcp_format(
+            context=CallbackContext(server_name=server_name or "unknown")
+        )
         if callbacks is not None
         else _MCPCallbacks()
     )
-
     if session is None:
         # If a session is not provided, we will create one on the fly
         if connection is None:

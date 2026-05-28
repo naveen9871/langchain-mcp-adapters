@@ -23,6 +23,9 @@ def convert_mcp_resource_to_langchain_blob(
     Returns:
         A LangChain Blob
 
+    Raises:
+        TypeError: If the content type is not supported.
+
     """
     if isinstance(contents, TextResourceContents):
         data = contents.text
@@ -30,7 +33,7 @@ def convert_mcp_resource_to_langchain_blob(
         data = base64.b64decode(contents.blob)
     else:
         msg = f"Unsupported content type for URI {resource_uri}"
-        raise ValueError(msg)
+        raise TypeError(msg)
 
     return Blob.from_data(
         data=data, mime_type=contents.mimeType, metadata={"uri": resource_uri}

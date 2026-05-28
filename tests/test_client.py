@@ -10,7 +10,10 @@ from langchain_core.documents.base import Blob
 from langchain_core.messages import AIMessage
 from langchain_core.tools import BaseTool
 
-from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_mcp_adapters.client import (
+    ASYNC_CONTEXT_MANAGER_ERROR,
+    MultiServerMCPClient,
+)
 from langchain_mcp_adapters.sessions import _create_stdio_session
 from langchain_mcp_adapters.tools import load_mcp_tools
 from tests.utils import IsLangChainID
@@ -354,11 +357,9 @@ async def test_get_resources_from_specific_server():
 
 
 async def test_client_async_context_manager_raises_not_implemented_error():
-    """Test that using MultiServerMCPClient as an async context manager raises NotImplementedError."""
+    """Test MultiServerMCPClient raises NotImplementedError as a context manager."""
     client = MultiServerMCPClient({})
-    
-    from langchain_mcp_adapters.client import ASYNC_CONTEXT_MANAGER_ERROR
-    
+
     with pytest.raises(NotImplementedError, match=ASYNC_CONTEXT_MANAGER_ERROR[:50]):
         async with client:
             pass

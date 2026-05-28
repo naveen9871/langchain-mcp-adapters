@@ -52,10 +52,10 @@ def test_convert_mcp_resource_to_langchain_blob_with_invalid_type():
     class DummyContent(ResourceContents):
         pass
 
-    with pytest.raises(ValueError):
-        # We need to construct DummyContent manually to bypass pydantic validation
-        # so we can actually reach the else branch in convert_mcp_resource_to_langchain_blob
-        dummy = object.__new__(DummyContent)
+    # We need to construct DummyContent manually to bypass pydantic validation
+    # so we can actually reach the else branch in convert_mcp_resource_to_langchain_blob
+    dummy = object.__new__(DummyContent)
+    with pytest.raises(TypeError):
         convert_mcp_resource_to_langchain_blob("file:///dummy", dummy)
 
 
